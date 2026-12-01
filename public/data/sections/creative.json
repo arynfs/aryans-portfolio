@@ -30,7 +30,7 @@
     "articles": [
         {
             "id": 1,
-            "component": "ArticlePortfolio",
+            "component": "ArticleCreative",
             "locales": {
                 "en": {
                     "category_all": "All",
