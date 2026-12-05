@@ -175,7 +175,7 @@
                     "id": 2,
                     "link": {"href": "http://dx.doi.org/10.2139/ssrn.6204778", "tooltipString": "View Publication"},
                     "publication": {
-                        "type": "Presentation",
+                        "type": "Conference Paper",
                         "date": "December 2025",
                         "venue": "SSRN Electronic Journal",
                         "authors": ["Aryan Nafis", "Afia Momtaz", "Tajwar Razib", "Anup Saha"]
