@@ -75,7 +75,7 @@ function ArticlePublicationsItem({ itemWrapper }) {
             {(publication.type || meta.length > 0) && (
                 <div className={`article-publications-meta`}>
                     {publication.type && (
-                        <span className={`article-publications-type article-publications-type-${publication.type.toLowerCase()}`}>
+                        <span className={`article-publications-type article-publications-type-${publication.type.toLowerCase().replace(/\s+/g, "-")}`}>
                             {publication.type}
                         </span>
                     )}

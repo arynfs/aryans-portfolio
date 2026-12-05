@@ -11,6 +11,7 @@ import ArticleResearch from "/src/components/articles/ArticleResearch.jsx"
 import ArticlePublication from "/src/components/articles/ArticlePublication.jsx"
 import ArticlePortfolio from "/src/components/articles/ArticlePortfolio.jsx"
 import ArticleCreative from "/src/components/articles/ArticleCreative.jsx"
+import ArticleRopeClimb from "/src/components/articles/ArticleRopeClimb.jsx"
 import ArticleStack from "/src/components/articles/ArticleStack.jsx"
 import ArticleSkills from "/src/components/articles/ArticleSkills.jsx"
 import ArticleTestimonials from "/src/components/articles/ArticleTestimonials.jsx"
@@ -45,6 +46,7 @@ SectionBody.ARTICLES = {
     ArticleNotFound,
     ArticlePortfolio,
     ArticleCreative,
+    ArticleRopeClimb,
     ArticleSkills,
     ArticleStack,
     ArticleTestimonials,

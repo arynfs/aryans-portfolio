@@ -1,0 +1,192 @@
+@import "/src/styles/extend.scss";
+
+.rope-scene {
+    --rc-accent: #ff7ac2;
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background:
+        radial-gradient(ellipse 80% 60% at 28% 22%, #2a1d2c 0%, transparent 60%),
+        linear-gradient(180deg, #120f18 0%, #0d0b12 55%, #08070a 100%);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.rope-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    touch-action: pan-y;   // vertical swipes still scroll the page on phones
+    user-select: none;
+
+    &.is-grabbing {
+        cursor: grabbing;
+    }
+
+    // on phones keep the scene tall; the viewBox crops the sides instead of shrinking the climber
+    @include media-breakpoint-down(sm) {
+        height: 320px;
+    }
+}
+
+/* ---------- sky ---------- */
+.rc-stars circle {
+    fill: #f6e9f0;
+    opacity: 0.5;
+    animation: rc-twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes rc-twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.75; }
+}
+
+.rc-fog ellipse {
+    fill: #b48aa6;
+}
+
+.rc-fog-far {
+    opacity: 0.05;
+    animation: rc-drift 38s linear infinite alternate;
+}
+
+.rc-fog-near {
+    opacity: 0.08;
+    animation: rc-drift 26s linear infinite alternate-reverse;
+}
+
+@keyframes rc-drift {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(40px); }
+}
+
+/* ---------- city ---------- */
+.rc-window {
+    opacity: 0.75;
+
+    &.is-warm { fill: #ffbf73; }
+    &.is-pink { fill: #ff8fc9; opacity: 0.6; }
+
+    &.is-flicker {
+        animation: rc-flicker 7s steps(1) infinite;
+    }
+}
+
+@keyframes rc-flicker {
+    0%, 62%, 66%, 100% { opacity: 0.75; }
+    63%, 65% { opacity: 0.1; }
+    64% { opacity: 0.55; }
+}
+
+/* ---------- rope ---------- */
+.rc-rope {
+    fill: none;
+    stroke: #4a3f35;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+}
+
+.rc-rope-twist {
+    fill: none;
+    stroke: #8a7766;
+    stroke-width: 1.4;
+    stroke-dasharray: 2 5;
+    stroke-linecap: round;
+    opacity: 0.6;
+}
+
+/* ---------- climber ---------- */
+.rc-body,
+.rc-cape {
+    fill: #050507;
+    // a thin rim of moonlight on the edges
+    stroke: rgba(255, 170, 214, 0.32);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+}
+
+.rc-cape {
+    stroke: rgba(255, 170, 214, 0.22);
+}
+
+.rc-limb {
+    fill: none;
+    stroke: #050507;
+    stroke-width: 5.2;
+    stroke-linecap: round;
+}
+
+/* ---------- HUD ---------- */
+.rc-meter {
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1;
+    stroke-dasharray: 1 5;
+}
+
+.rc-meter-dot {
+    fill: var(--rc-accent);
+    filter: drop-shadow(0 0 4px rgba(255, 122, 194, 0.8));
+}
+
+.rope-scene-hud {
+    position: absolute;
+    top: 24px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+
+    @include media-breakpoint-down(sm) {
+        top: 18px;
+        right: 14px;
+    }
+}
+
+.rope-scene-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rope-scene-alt {
+    font-family: $headings-font-family;
+    font-size: 1.3rem;
+    color: #f2f2f2;
+
+    @include media-breakpoint-down(sm) {
+        font-size: 1.05rem;
+    }
+}
+
+.rope-scene-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    margin: 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+
+    @include media-breakpoint-down(sm) {
+        bottom: 8px;
+        font-size: 0.72rem;
+        padding: 0 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rc-stars circle,
+    .rc-fog-far,
+    .rc-fog-near,
+    .rc-window.is-flicker {
+        animation: none;
+    }
+}

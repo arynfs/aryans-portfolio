@@ -74,6 +74,16 @@
         },
 
         {
+            "id": 2.5,
+            "component": "ArticleRopeClimb",
+            "locales": {
+                "en": {"title": "Night {{Shift}}"}
+            },
+            "settings": {},
+            "items": []
+        },
+
+        {
             "id": 3,
             "component": "ArticleInfoList",
             "settings": {
