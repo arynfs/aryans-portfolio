@@ -76,10 +76,8 @@
 
         {
             "id": 2.5,
-            "component": "ArticleRopeClimb",
-            "locales": {
-                "en": {"title": "Night {{Shift}}"}
-            },
+            "component": "ArticleBatEmblem",
+            "locales": {},
             "settings": {},
             "items": []
         },
