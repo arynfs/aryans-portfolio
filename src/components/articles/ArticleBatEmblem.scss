@@ -1,0 +1,116 @@
+@import "/src/styles/extend.scss";
+
+// zero-size marker that sits in the page flow and triggers the reveal
+.bat-marker {
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+// covers the content panel (left and width are set from JS), full height of the screen
+.bat-reveal {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 4, 6, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overscroll-behavior: contain;
+    user-select: none;
+
+    // hidden until the reader scrolls down to it
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &.is-grabbing,
+    &.is-grabbing .bat-reveal-stage {
+        cursor: grabbing;
+    }
+
+    @include media-breakpoint-down(md) {
+        bottom: 64px;      // stop above the bottom nav bar on phones
+    }
+}
+
+// cold backlight behind the bat
+.bat-reveal-light {
+    position: absolute;
+    width: min(95%, 900px);
+    aspect-ratio: 2 / 1;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(225, 232, 245, 0.22), rgba(225, 232, 245, 0.05) 50%, transparent 72%);
+    pointer-events: none;
+}
+
+.bat-reveal-stage {
+    --br-w: min(68%, 620px);
+
+    position: relative;
+    width: var(--br-w);
+    aspect-ratio: 352 / 152;
+    perspective: 1200px;
+    cursor: grab;
+    touch-action: none;
+
+    @include media-breakpoint-down(md) {
+        --br-w: 82%;
+    }
+}
+
+.bat-reveal-body {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7));
+}
+
+.bat-reveal-edge,
+.bat-reveal-face {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.bat-reveal-edge {
+    background: linear-gradient(90deg, #1a1a1d 0%, #5c5c64 50%, #1a1a1d 100%);
+}
+
+.bat-reveal-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.bat-reveal-front {
+    background: linear-gradient(165deg, #3a3a41 0%, #16161a 34%, #060607 68%, #000 100%);
+}
+
+.bat-reveal-back {
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #151517 0%, #050506 100%);
+}
+
+.bat-reveal-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.2) 48%, transparent 58%);
+    background-size: 260% 260%;
+    pointer-events: none;
+}
