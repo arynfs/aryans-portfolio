@@ -1,9 +1,9 @@
-import "./LayoutScene3D.scss"
+﻿import "./LayoutScene3D.scss"
 import React, {useEffect, useRef, useState} from 'react'
 import LayoutAnimatedBackground from "/src/components/layout/LayoutAnimatedBackground.jsx"
 
 /**
- * Full-screen three.js background (graphene sheets) that reacts to the
+ * Full-screen three.js background (spider webs) that reacts to the
  * active section, the scroll position and the mouse. three.js is loaded lazily so the
  * first paint is not blocked. Falls back to the old 2D background if WebGL is missing.
  */
@@ -25,13 +25,13 @@ function LayoutScene3D() {
         const mobile = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
 
         Promise.all([
-            import("/src/components/layout/scene3d/moleculeScene.js"),
+            import("/src/components/layout/scene3d/webScene.js"),
             fetch(`${import.meta.env.BASE_URL}data/sections.json`).then(r => r.json()).catch(() => null)
         ]).then(([module, sectionsData]) => {
             if (disposed || !containerRef.current) return
             const sectionIds = sectionsData?.sections?.map(s => s.id) || []
             try {
-                sceneApi = module.createMoleculeScene(containerRef.current, {sectionIds, reducedMotion, mobile})
+                sceneApi = module.createWebScene(containerRef.current, {sectionIds, reducedMotion, mobile})
                 requestAnimationFrame(() => !disposed && setReady(true))
             }
             catch (e) {
