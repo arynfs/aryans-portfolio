@@ -1,0 +1,148 @@
+@import "/src/styles/extend.scss";
+
+$chain-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+// ---------- "Next section" card at the end of every section ----------
+.section-chain-next {
+    padding: 8px 0 28px;
+    display: flex;
+    justify-content: center;
+}
+
+.section-chain-next-card {
+    position: relative;
+    width: min(100%, 420px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "kicker hint"
+        "title  title";
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px 18px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--theme-standard-borders);
+    background: color-mix(in srgb, var(--theme-boards-background) 75%, transparent);
+    color: var(--theme-texts);
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 200ms ease, transform 160ms $chain-ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &.is-pulling {
+        border-color: var(--theme-primary);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: var(--theme-primary);
+        }
+    }
+}
+
+.section-chain-next-kicker {
+    grid-area: kicker;
+    font-family: "Space Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--theme-secondary);
+}
+
+.section-chain-next-title {
+    grid-area: title;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    i {
+        color: var(--theme-primary);
+        font-size: 1rem;
+    }
+}
+
+.section-chain-next-hint {
+    grid-area: hint;
+    font-size: 0.75rem;
+    color: var(--theme-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    i {
+        animation: chain-nudge 1.6s $chain-ease infinite;
+    }
+}
+
+.section-chain-next-bar,
+.section-chain-prev-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+
+    span {
+        display: block;
+        height: 100%;
+        background: var(--theme-primary);
+        transform-origin: left center;
+        transition: transform 120ms linear;
+    }
+}
+
+@keyframes chain-nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+// ---------- "Previous section" pill, appears while pushing up at the top ----------
+.section-chain-prev {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    z-index: $z-index-section-floating-items;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 9px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--theme-card-background) 85%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 1px var(--theme-standard-borders), 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: var(--theme-texts);
+    font-size: 0.85rem;
+    pointer-events: none;
+
+    opacity: 0;
+    transform: translate(-50%, -8px);
+    transition: opacity 180ms ease, transform 220ms $chain-ease;
+
+    i {
+        color: var(--theme-primary);
+    }
+
+    &.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-chain-next-hint i {
+        animation: none;
+    }
+
+    .section-chain-prev {
+        transform: translate(-50%, 0);
+    }
+}

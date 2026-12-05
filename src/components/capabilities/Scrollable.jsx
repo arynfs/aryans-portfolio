@@ -62,7 +62,24 @@ function Scrollable({ children, id, pluginEnabled, shouldResetScroll, setShouldR
             }
         })
 
+        scrollbar.addListener(({offset, limit}) => {
+            _emitScroll(limit.y > 0 ? offset.y / limit.y : 0)
+        })
+
         setPlugin(scrollbar)
+    }
+
+    // tells the 3D background how far the reader has scrolled in this section (0..1)
+    const _emitScroll = (progress) => {
+        window.dispatchEvent(new CustomEvent("section-scroll", {detail: {id, progress}}))
+    }
+
+    const _onNativeScroll = (e) => {
+        if(plugin)
+            return
+        const el = e.currentTarget
+        const limit = el.scrollHeight - el.clientHeight
+        _emitScroll(limit > 0 ? el.scrollTop / limit : 0)
     }
 
     const _deactivatePlugin = () => {
@@ -77,7 +94,8 @@ function Scrollable({ children, id, pluginEnabled, shouldResetScroll, setShouldR
     return (
         <div className={`scrollable-wrapper ${constants.HTML_CLASSES.scrollbarDecorator} ${className}`}>
             <div className={`scrollable ${pluginEnabledClass}`}
-                 id={id}>
+                 id={id}
+                 onScroll={_onNativeScroll}>
                 <div className={`scrollable-content`}>
                     {children}
                 </div>

@@ -8,6 +8,7 @@ import {useViewport} from "/src/providers/ViewportProvider.jsx"
 import SectionContent from "/src/components/sections/SectionContent.jsx"
 import NavToolFullscreenToggle from "/src/components/nav/tools/NavToolFullscreenToggle.jsx"
 import {useNavigation} from "/src/providers/NavigationProvider.jsx"
+import {useSectionChain, SectionChainNext, SectionChainPrev} from "/src/components/sections/SectionChain.jsx"
 
 function Section({ section, visible, shouldTransition }) {
     const [status, setStatus] = useState(Section.Status.HIDDEN)
@@ -56,6 +57,7 @@ function SectionRenderer({ section, status, shouldResetScroll, setShouldResetScr
     const canToggleFullscreen = layoutConstraints.canToggleFullscreen
 
     const statusClassName = `section-${status}`
+    const chain = useSectionChain(section, status === Section.Status.SHOWN)
 
     return (
         <section className={`section ${statusClassName}`}
@@ -64,12 +66,15 @@ function SectionRenderer({ section, status, shouldResetScroll, setShouldResetScr
                 <NavToolFullscreenToggle className={`section-fullscreen-toggle`}/>
             )}
 
+            <SectionChainPrev chain={chain}/>
+
             <Scrollable id={`scrollable-${section.id}`}
                         className={`section-scrollable`}
                         pluginEnabled={status !== Section.Status.HIDDEN}
                         shouldResetScroll={shouldResetScroll}
                         setShouldResetScroll={setShouldResetScroll}>
                 <SectionContent section={section}/>
+                <SectionChainNext chain={chain}/>
             </Scrollable>
         </section>
     )

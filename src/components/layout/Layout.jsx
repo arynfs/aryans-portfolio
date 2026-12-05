@@ -3,6 +3,7 @@ import React, {useEffect, useState} from 'react'
 import {useUtils} from "/src/hooks/utils.js"
 import LayoutAnimatedBackground from "/src/components/layout/LayoutAnimatedBackground.jsx"
 import LayoutStaticBackground from "/src/components/layout/LayoutStaticBackground.jsx"
+import LayoutScene3D from "/src/components/layout/LayoutScene3D.jsx"
 
 function Layout({ id, children, backgroundStyle }) {
     const utils = useUtils()
@@ -10,18 +11,20 @@ function Layout({ id, children, backgroundStyle }) {
     const isAnimatedBackground = backgroundStyle === "animated"
     const isStaticBackground = backgroundStyle === "static"
     const isPlainBackground = backgroundStyle === "plain"
+    const isScene3DBackground = backgroundStyle === "3d"
 
-    if(!isAnimatedBackground && !isStaticBackground && !isPlainBackground) {
+    if(!isAnimatedBackground && !isStaticBackground && !isPlainBackground && !isScene3DBackground) {
         utils.log.warn(
             "Layout",
-            "Invalid backgroundStyle provided on settings.json. The supported values are 'animated', 'static' and 'plain'. Defaulting to 'plain'."
+            "Invalid backgroundStyle provided on settings.json. The supported values are 'animated', 'static', 'plain' and '3d'. Defaulting to 'plain'."
         )
     }
 
     return (
         <div id={id}
-             className={`layout`}>
+             className={`layout ${isScene3DBackground ? "layout-with-scene-3d" : ""}`}>
 
+            {isScene3DBackground && <LayoutScene3D/>}
             {isAnimatedBackground && <LayoutAnimatedBackground/>}
             {isStaticBackground && <LayoutStaticBackground/>}
 
