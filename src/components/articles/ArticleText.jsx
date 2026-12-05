@@ -16,7 +16,7 @@ function ArticleText({ dataWrapper, id }) {
         <Article id={dataWrapper.uniqueId}
                  type={Article.Types.SPACING_DEFAULT}
                  dataWrapper={dataWrapper}
-                 className={`article-text`}
+                 className={`article-text article-text-section-${dataWrapper.sectionId}`}
                  selectedItemCategoryId={selectedItemCategoryId}
                  setSelectedItemCategoryId={setSelectedItemCategoryId}>
             <ArticleTextItems dataWrapper={dataWrapper}
@@ -62,6 +62,11 @@ function ArticleTextItem({ itemWrapper }) {
                             faIcon={itemWrapper.faIconWithFallback}
                             style={itemWrapper.faIconStyle}
                             alt={itemWrapper.imageAlt}/>
+                {itemWrapper.locales.caption && (
+                    <span className={`article-text-avatar-caption`}>
+                        <i aria-hidden="true"/>{itemWrapper.locales.caption}
+                    </span>
+                )}
             </div>
 
             <div className={`article-text-excerpt last-p-no-margin text-3`}

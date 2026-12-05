@@ -108,6 +108,131 @@ div.article-text-excerpt {
     }
 }
 
+/* ---------- About Me: portrait card with an offset frame ---------- */
+article.article-text-section-about {
+    div.article-text-items {
+        --avatar-width: 290px;
+        --avatar-height: 362px;   // 4:5 portrait
+
+        @include media-breakpoint-down(xxl) {
+            --avatar-width: 260px;
+            --avatar-height: 325px;
+        }
+        @include media-breakpoint-down(xl) {
+            --avatar-width: 240px;
+            --avatar-height: 300px;
+        }
+        @include media-breakpoint-down(sm) {
+            --avatar-width: 210px;
+            --avatar-height: 262px;
+        }
+    }
+
+    div.article-text-avatar-view-wrapper {
+        position: relative;
+        overflow: visible;   // let the frame and dot grid sit outside the photo
+        margin-right: calc(var(--spacing) + 14px);
+        transform: rotate(-2deg);
+        transition: transform 300ms ease;
+
+        // offset outline frame behind the photo
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1.5px solid rgba(255, 122, 194, 0.7);
+            border-radius: 18px;
+            transform: translate(14px, 14px);
+            transition: transform 300ms ease;
+            z-index: 0;
+        }
+
+        // dot grid peeking out from the top-left corner
+        &::after {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: -18px;
+            width: 96px;
+            height: 96px;
+            background-image: radial-gradient(rgba(255, 122, 194, 0.55) 1.2px, transparent 1.4px);
+            background-size: 12px 12px;
+            z-index: 0;
+        }
+
+        @include media-breakpoint-down($column-breakpoint) {
+            margin: 18px 0 14px;
+        }
+    }
+
+    div.article-text-avatar-view {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+        img {
+            object-fit: cover;
+            object-position: 50% 22%;
+        }
+
+        // darken the bottom so the caption stays readable
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 8, 12, 0.7), transparent 38%);
+            pointer-events: none;
+        }
+    }
+
+    .article-text-avatar-caption {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(17, 17, 20, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        color: #f1f1f1;
+        white-space: nowrap;
+
+        i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff7ac2;
+            box-shadow: 0 0 8px rgba(255, 122, 194, 0.9);
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        div.article-text-avatar-view-wrapper:hover {
+            transform: rotate(0deg);
+
+            &::before {
+                transform: translate(8px, 8px);
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        div.article-text-avatar-view-wrapper,
+        div.article-text-avatar-view-wrapper::before {
+            transition: none;
+        }
+    }
+}
+
 div.article-text-item-reverse {
     direction: rtl;
 
