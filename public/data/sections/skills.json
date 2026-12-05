@@ -43,6 +43,62 @@
                 {
                     "id": 1,
                     "img": "",
+                    "faIcon": "fa-solid fa-atom",
+                    "faIconColors": {"bg": "", "fill": ""},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {
+                            "title": "{{Molecular Dynamics Simulations}}",
+                            "text": "Setting up and running atomistic simulations in LAMMPS to study how molecules move and interact at the nanoscale"
+                        }
+                    }
+                },
+                {
+                    "id": 2,
+                    "img": "",
+                    "faIcon": "fa-solid fa-dice",
+                    "faIconColors": {"bg": "", "fill": ""},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {
+                            "title": "{{Monte Carlo Simulations}}",
+                            "text": "Using random sampling methods to estimate equilibrium properties and explore system configurations"
+                        }
+                    }
+                },
+                {
+                    "id": 3,
+                    "img": "",
+                    "faIcon": "fa-solid fa-droplet",
+                    "faIconColors": {"bg": "", "fill": ""},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {
+                            "title": "{{Nanofluidics}}",
+                            "text": "Studying how fluids flow and behave when confined in channels and pores only a few nanometers wide"
+                        }
+                    }
+                },
+                {
+                    "id": 4,
+                    "img": "",
+                    "faIcon": "fa-solid fa-layer-group",
+                    "faIconColors": {"bg": "", "fill": ""},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {
+                            "title": "{{Interfacial Behavior in Nanoscale}}",
+                            "text": "Looking at what happens at solid-liquid interfaces, like wetting, layering and heat transfer across the boundary"
+                        }
+                    }
+                },
+                {
+                    "id": 5,
+                    "img": "",
                     "faIcon": "fa-solid fa-chart-line",
                     "faIconColors": {"bg": "", "fill": ""},
                     "date": {"year": null, "month": null},
