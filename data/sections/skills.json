@@ -274,6 +274,34 @@
                     "level": ""
                 }
             }
+        },
+        {
+            "id": 3,
+            "img": "",
+            "faIcon": "fa-solid fa-atom",
+            "faIconColors": {"bg": "", "fill": "#4dabf7", "fillLight": "#1c7ed6"},
+            "percentage": 85,
+            "locales": {
+                "en": {
+                    "title": "LAMMPS",
+                    "text": "Writing input scripts and running molecular dynamics simulations of nanoscale fluids and interfaces in LAMMPS.",
+                    "level": ""
+                }
+            }
+        },
+        {
+            "id": 4,
+            "img": "",
+            "faIcon": "fa-solid fa-cubes",
+            "faIconColors": {"bg": "", "fill": "#69db7c", "fillLight": "#2f9e44"},
+            "percentage": 80,
+            "locales": {
+                "en": {
+                    "title": "OVITO",
+                    "text": "Visualizing and analyzing MD trajectories in OVITO, including density profiles, structure and snapshots for figures.",
+                    "level": ""
+                }
+            }
         }
     ]
 },
