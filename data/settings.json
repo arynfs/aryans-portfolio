@@ -19,7 +19,7 @@
 
     "templateSettings": {
         "animatedCursorEnabled": true,
-        "backgroundStyle": "animated",
+        "backgroundStyle": "3d",
         "defaultLanguageId": "en",
         "defaultThemeId": "dark",
         "fullscreenEnabled": true,
