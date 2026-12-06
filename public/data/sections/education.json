@@ -31,7 +31,7 @@
     "articles": [
         {
             "id": 1,
-            "component": "ArticleTimeline",
+            "component": "ArticleEducation",
             "locales": {},
             "settings": {
                 "order_items_by": "dateStart",
@@ -47,12 +47,14 @@
                     "dateEnd": {"year": 2022, "month": 6},
                     "locales": {
                         "en": {
-                            "title": "Higher Secondary Certificate in {{Science}}",
-                            "province": "",
-                            "country": "Dhaka Board",
+                            "date_label": "2020 – 2022",
+                            "title": "Higher Secondary Certificate (HSC), Science",
+                            "subtitle": "Notre Dame College, Dhaka",
                             "institution": "Notre Dame College",
-                            "text": "<ul><li>{{GPA 5.00 / 5.00}}</li><li>{{Talentpool Scholarship}} from Board of Education, Dhaka</li></ul>",
-                            "list": [],
+                            "highlights": [
+                                {"value": "GPA 5.00", "label": "HSC 2022"},
+                                {"value": "Talentpool", "label": "Board scholarship"}
+                            ],
                             "tags": []
                         }
                     }
@@ -66,12 +68,14 @@
                     "dateEnd": {"now": true},
                     "locales": {
                         "en": {
-                            "title": "{{Bachelor of Science}} in Mechanical Engineering",
-                            "province": "Dhaka",
-                            "country": "Bangladesh",
+                            "date_label": "Nov 2023 – Present",
+                            "title": "B.Sc. in Mechanical Engineering",
+                            "subtitle": "Bangladesh University of Engineering and Technology (BUET), Dhaka",
                             "institution": "BUET",
-                            "text": "Currently pursuing a Bachelor’s degree in Mechanical Engineering at BUET, focusing on thermodynamics, fluid mechanics, robotics, and energy systems. Gaining hands-on experience through lab experiments, research projects, and collaborative technical team activities.",
-                            "list": [],
+                            "highlights": [
+                                {"value": "Dean's List", "label": "Awardee"},
+                                {"value": "Level 3-1", "label": "Current term"}
+                            ],
                             "tags": []
                         },
                         "es": {

@@ -46,6 +46,9 @@ export default class ArticleItemDataWrapper {
         this.percentage = this._parseNumber(rawData.percentage, 0, 100)
         this.preview = this._parsePreview(rawData.preview, language)
         this.publication = rawData.publication
+        this.links = Array.isArray(rawData.links) ?
+            rawData.links.filter(l => l?.href).map(l => ({label: l.label || l.href, href: language.parseJsonText(l.href)})) :
+            []
     }
 
     _parseNumber(rawNumber, min = -99999999999, max = 99999999999) {
@@ -124,6 +127,11 @@ export default class ArticleItemDataWrapper {
             text: language.getTranslation(locales, "text", null),
             label: language.getTranslation(locales, "label", null),
             caption: language.getTranslation(locales, "caption", null),
+            kicker: language.getTranslation(locales, "kicker", null),
+            team: language.getTranslation(locales, "team", null),
+            date_label: language.getTranslation(locales, "date_label", null),
+            subtitle: language.getTranslation(locales, "subtitle", null),
+            highlights: language.getTranslation(locales, "highlights", []),
         }
 
         if(translations.list && Array.isArray(translations.list)) {

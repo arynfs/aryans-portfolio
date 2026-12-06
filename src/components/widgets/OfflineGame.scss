@@ -1,0 +1,123 @@
+@import "/src/styles/extend.scss";
+
+.offline-game {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 5, 8, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: offline-game-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.offline-game-inner {
+    position: relative;
+    width: min(100%, 780px);
+    padding: 28px 30px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--theme-standard-borders);
+    background: var(--theme-card-background);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    text-align: center;
+
+    @include media-breakpoint-down(md) {
+        padding: 22px 16px 18px;
+    }
+}
+
+.offline-game-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-standard-borders);
+    background: transparent;
+    color: var(--theme-texts);
+    cursor: pointer;
+    transition: border-color 160ms ease;
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover { border-color: var(--theme-primary); }
+    }
+}
+
+.offline-game-kicker {
+    margin: 0 0 6px;
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-primary);
+}
+
+.offline-game-title {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: var(--theme-texts);
+}
+
+.offline-game-text {
+    margin: 0 auto 18px;
+    max-width: 520px;
+    color: var(--theme-secondary);
+    font-size: 0.95rem;
+
+    .offline-game-touch { display: none; }
+
+    @media (hover: none), (pointer: coarse) {
+        .offline-game-mouse { display: none; }
+        .offline-game-touch { display: inline; }
+    }
+}
+
+.offline-game-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 720 / 220;
+    border-radius: 10px;
+    border: 1px solid var(--theme-standard-borders);
+    touch-action: manipulation;
+    cursor: pointer;
+    user-select: none;
+}
+
+.offline-game-score {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 14px 0 0;
+    font-family: "Space Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--theme-secondary);
+
+    b {
+        color: var(--theme-texts);
+        margin-left: 6px;
+    }
+}
+
+.offline-game-back {
+    margin-top: 16px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--theme-primary);
+    color: var(--theme-texts-inv);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@keyframes offline-game-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offline-game { animation: none; }
+}

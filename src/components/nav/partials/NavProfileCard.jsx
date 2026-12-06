@@ -27,6 +27,8 @@ function NavProfileCard({ profile, expanded }) {
     if(utils.storage.getWindowVariable("suspendAnimations") && roles.length > 2)
         roles = [roles[0]]
 
+    const subtitleLines = language.getTranslation(profile.locales, "subtitle_lines", []) || []
+
     const profilePictureUrl = language.parseJsonText(profile.profilePictureUrl)
 
     const statusCircleVisible = Boolean(profile.statusCircleVisible)
@@ -87,6 +89,14 @@ function NavProfileCard({ profile, expanded }) {
                 {roles?.length === 1 && (
                     <div className={`nav-profile-card-role`}
                          dangerouslySetInnerHTML={{__html: roles[0]}}/>
+                )}
+
+                {subtitleLines.length > 0 && (
+                    <div className={`nav-profile-card-subtitle`}>
+                        {subtitleLines.map((line, key) => (
+                            <span key={key}>{line}</span>
+                        ))}
+                    </div>
                 )}
             </div>
         </Card>

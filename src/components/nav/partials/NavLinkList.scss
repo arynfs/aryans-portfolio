@@ -5,6 +5,7 @@ nav.nav-link-list {
     flex-direction: column;
     flex-grow: 1;
     width: 100%;
+    padding: 6px 0;
 
     direction: rtl;
     overflow-y: auto;
@@ -14,63 +15,80 @@ nav.nav-link-list {
 a.nav-link {
     display: flex;
     align-items: center;
+    position: relative;
 
     direction: ltr;
-    border-top: 1px solid var(--theme-standard-borders);
-    transition: none!important;
+    margin: 1px 12px;
+    padding: 0 10px 0 4px;
     min-height: 39px;
-
-    padding: 0 5px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    transition: background-color 180ms ease, border-color 180ms ease !important;
 
     i {
-        font-size: 1.15rem;
-        min-width: 60px;
-        opacity: 0.3;
+        flex: none;
+        width: 40px;
+        font-size: 1.05rem;
+        opacity: 0.4;
         text-align: center;
-        transition: 0.2s scale ease-in-out;
+        transition: 0.2s scale ease-in-out, color 180ms ease, opacity 180ms ease;
     }
 
-    span {
-        opacity: 0.8;
+    .nav-link-label {
+        margin-left: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--theme-texts);
+        opacity: 0.72;
+        white-space: nowrap;
+        transition: color 180ms ease, opacity 180ms ease;
     }
 }
 
-a.nav-link:hover {
-    background-color: var(--theme-card-background-accent);
+@media (hover: hover) and (pointer: fine) {
+    a.nav-link:hover {
+        background-color: color-mix(in srgb, var(--theme-primary) 6%, transparent);
 
-    i {
-        color: var(--theme-primary);
-        opacity: 0.9;
-        scale: 1.1;
-    }
+        i {
+            color: var(--theme-primary);
+            opacity: 0.9;
+            scale: 1.1;
+        }
 
-    span {
-        color: var(--theme-primary);
-        opacity: 1;
+        .nav-link-label {
+            color: var(--theme-primary);
+            opacity: 1;
+        }
     }
 }
 
 a.nav-link-active {
-    background-color: var(--theme-primary)!important;
-    border-top-color: var(--theme-primary);
+    background-color: color-mix(in srgb, var(--theme-primary) 14%, transparent) !important;
+    border-left-color: var(--theme-primary);
     user-select: none;
     pointer-events: none;
 
     i {
-        color: var(--theme-texts-inv)!important;
-        opacity: 0.9;
-        scale: 1.1!important;
+        color: var(--theme-primary) !important;
+        opacity: 1;
+        scale: 1.1 !important;
     }
 
-    span {
-        color: var(--theme-texts-inv)!important;
+    .nav-link-label {
+        color: var(--theme-texts) !important;
         opacity: 1;
     }
 }
 
 nav.nav-link-list-shrink {
     a.nav-link {
-        span {
+        margin: 1px 8px;
+        padding: 0;
+        justify-content: center;
+
+        .nav-link-label {
             display: none;
         }
 

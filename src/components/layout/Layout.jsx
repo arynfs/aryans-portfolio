@@ -4,6 +4,7 @@ import {useUtils} from "/src/hooks/utils.js"
 import LayoutAnimatedBackground from "/src/components/layout/LayoutAnimatedBackground.jsx"
 import LayoutStaticBackground from "/src/components/layout/LayoutStaticBackground.jsx"
 import LayoutScene3D from "/src/components/layout/LayoutScene3D.jsx"
+import OfflineGame from "/src/components/widgets/OfflineGame.jsx"
 
 function Layout({ id, children, backgroundStyle }) {
     const utils = useUtils()
@@ -31,6 +32,8 @@ function Layout({ id, children, backgroundStyle }) {
             <div className={`layout-content`}>
                 {children}
             </div>
+
+            <OfflineGame/>
         </div>
     )
 }

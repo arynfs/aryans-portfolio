@@ -1,0 +1,126 @@
+@import "/src/styles/extend.scss";
+
+.article-education-items {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.education-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 30px 32px;
+    border-radius: 16px;
+    border: 1px solid var(--theme-standard-borders);
+    background: color-mix(in srgb, var(--theme-boards-background) 82%, transparent);
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        gap: 18px;
+        padding: 20px 18px;
+    }
+}
+
+// ---------- round logo in a pink ring ----------
+.education-card-badge {
+    width: 96px;
+    height: 96px;
+    padding: 4px;
+    border-radius: 50%;
+    border: 2px solid var(--theme-primary);
+
+    @include media-breakpoint-down(md) {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+.education-card-logo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8%;
+        display: block;
+    }
+}
+
+// ---------- text ----------
+.education-card-body {
+    min-width: 0;
+}
+
+.education-card-date {
+    display: block;
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--theme-primary);
+    margin-bottom: 10px;
+}
+
+h3.education-card-title {
+    font-size: 1.2rem !important;
+    line-height: 1.4 !important;
+    font-weight: 700;
+    color: var(--theme-texts);
+    margin: 0 0 8px;
+}
+
+.education-card-subtitle {
+    color: var(--theme-secondary);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+// ---------- highlight stats ----------
+.education-card-highlights {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 18px 0 0;
+    border-top: 1px solid var(--theme-standard-borders);
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 22px 2px 0;
+        margin-right: 22px;
+        border-right: 1px solid var(--theme-standard-borders);
+
+        &:last-child {
+            border-right: 0;
+            margin-right: 0;
+        }
+    }
+
+    b {
+        font-family: "Space Mono", monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--theme-primary);
+        line-height: 1.2;
+    }
+
+    span {
+        font-family: "Space Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--theme-secondary);
+    }
+}

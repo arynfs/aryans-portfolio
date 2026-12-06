@@ -1,4 +1,4 @@
-import "./SectionBody.scss"
+﻿import "./SectionBody.scss"
 import React, {useEffect, useState} from 'react'
 import {useParser} from "/src/hooks/parser.js"
 import ArticleCards from "/src/components/articles/ArticleCards.jsx"
@@ -10,6 +10,8 @@ import ArticleNotFound from "/src/components/articles/ArticleNotFound.jsx"
 import ArticleResearch from "/src/components/articles/ArticleResearch.jsx"
 import ArticlePublication from "/src/components/articles/ArticlePublication.jsx"
 import ArticlePortfolio from "/src/components/articles/ArticlePortfolio.jsx"
+import ArticleProjects from "/src/components/articles/ArticleProjects.jsx"
+import ArticleEducation from "/src/components/articles/ArticleEducation.jsx"
 import ArticleCreative from "/src/components/articles/ArticleCreative.jsx"
 import ArticleBatEmblem from "/src/components/articles/ArticleBatEmblem.jsx"
 import ArticleStack from "/src/components/articles/ArticleStack.jsx"
@@ -45,6 +47,8 @@ SectionBody.ARTICLES = {
     ArticleInlineList,
     ArticleNotFound,
     ArticlePortfolio,
+    ArticleProjects,
+    ArticleEducation,
     ArticleCreative,
     ArticleBatEmblem,
     ArticleSkills,

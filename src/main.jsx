@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', function(event) {
     createRoot(document.getElementById('root')).render(<App/>)
 })
 
+// service worker: keeps a copy of the site so it opens offline (production only)
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {})
+    })
+}
+
 /**
  * This is the main app component. It wraps the content of the app with AppEssentialsWrapper and AppCapabilitiesWrapper.
  * @return {JSX.Element}

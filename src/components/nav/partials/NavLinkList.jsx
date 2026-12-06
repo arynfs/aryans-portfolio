@@ -55,7 +55,7 @@ function NavLink({ link, active, data, onClick }) {
                             tooltip={tooltip}
                             onClick={onClick}>
             <i className={`${link.faIcon}`}/>
-            <span dangerouslySetInnerHTML={{__html: link.label}}/>
+            <span className={`nav-link-label`} dangerouslySetInnerHTML={{__html: link.label}}/>
         </GestureAwareButton>
     )
 }

@@ -33,7 +33,8 @@ div.nav-profile-card {
     }
 
     &-info {
-        margin-top: var(--info-margin-top);
+        width: 100%;
+        margin-top: calc(var(--info-margin-top) + 6px);
         margin-bottom: 3px;
         user-select: none;
         @include media-breakpoint-down($max-breakpoint-for-tabbed-interface) {
@@ -48,8 +49,23 @@ div.nav-profile-card {
         margin-left: 10px;
         margin-right: 10px;
         margin-bottom: 4px;
-        font-size: 1.25rem!important;
-        line-height: 1.8rem!important;
+        font-size: 1.3rem!important;
+        line-height: 1.7rem!important;
+
+        // last name on its own line, in the accent colour; the speaker button sits next to it
+        > span:first-child {
+            display: inline-block;
+        }
+
+        .text-primary {
+            display: block;
+        }
+
+        .audio-button-wrapper {
+            display: inline-block;
+            vertical-align: baseline;
+            margin-left: 6px;
+        }
 
         @include media-breakpoint-down($max-breakpoint-for-tabbed-interface) {
             font-size: 1.5rem!important;
@@ -76,6 +92,21 @@ div.nav-profile-card {
             min-height: 25px;
         }
     }
+}
+
+// degree and university between two thin rules
+div.nav-profile-card-subtitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    padding: 11px 6px;
+    border-top: 1px solid var(--theme-standard-borders);
+    border-bottom: 1px solid var(--theme-standard-borders);
+    color: var(--theme-secondary);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    text-align: center;
 }
 
 div.nav-profile-card-shrink {
