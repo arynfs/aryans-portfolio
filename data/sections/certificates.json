@@ -1,145 +1,268 @@
 {
-  "title": {
-    "locales": {
-      "en": {
-        "title_short": "Certifications",
-        "title_short_nav": "Certifications",
-        "title_long_prefix": "Here are my",
-        "title_long": "Professional {{Certifications}}"
-      },
-      "es": {
-        "title_short": "Certificaciones",
-        "title_short_nav": "Certificaciones",
-        "title_long_prefix": "Aquí están mis",
-        "title_long": "Certificaciones {{Profesionales}}"
-      },
-      "fr": {
-        "title_short": "Certifications",
-        "title_short_nav": "Certifications",
-        "title_long_prefix": "Voici mes",
-        "title_long": "Certifications {{Professionnelles}}"
-      },
-      "ko": {
-        "title_short": "인증서",
-        "title_short_nav": "인증서",
-        "title_long_prefix": "다음은",
-        "title_long": "전문 {{인증서}}"
-      }
-    }
-  },
-
-  "articles": [
-    {
-      "id": 1,
-      "component": "ArticleText",
-      "locales": {
-        "en": { "title": "{{Certifications}}" }
-      },
-      "settings": {
-        "order_items_by": "id",
-        "order_items_sort": "asc"
-      },
-      "items": [
-        {
-          "id": 1,
-          "img": "images/pictures/kg.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
+    "title": {
+        "locales": {
             "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>Kaggle</div><div style='font-size:1.6rem;'>Introduction to Machine Learning - <a href='https://www.kaggle.com/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
+                "title_short": "Certifications",
+                "title_short_nav": "Certifications",
+                "title_long_prefix": "Here are my",
+                "title_long": "Professional {{Certifications}}"
+            },
+            "es": {
+                "title_short": "Certificaciones",
+                "title_short_nav": "Certificaciones",
+                "title_long_prefix": "Aquí están mis",
+                "title_long": "Certificaciones {{Profesionales}}"
+            },
+            "fr": {
+                "title_short": "Certifications",
+                "title_short_nav": "Certifications",
+                "title_long_prefix": "Voici mes",
+                "title_long": "Certifications {{Professionnelles}}"
+            },
+            "ko": {
+                "title_short": "인증서",
+                "title_short_nav": "인증서",
+                "title_long_prefix": "다음은",
+                "title_long": "전문 {{인증서}}"
             }
-          }
-        },
-        {
-          "id": 2,
-          "img": "images/pictures/pn.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>Kaggle</div><div style='font-size:1.6rem;'>Pandas - <a href='https://www.kaggle.com/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 3,
-          "img": "images/pictures/advance.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>DeepLearning.AI</div><div style='font-size:1.6rem;'>Advanced Learning Algorithm - <a href='https://deeplearning.ai/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 4,
-          "img": "images/pictures/sup.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>DeepLearning.AI</div><div style='font-size:1.6rem;'>Supervised Machine Learning: Regression and Classification - <a href='https://deeplearning.ai/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 5,
-          "img": "images/pictures/unsup.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>DeepLearning.AI</div><div style='font-size:1.6rem;'>Unsupervised Learning, Recommenders, Reinforcement Learning - <a href='https://deeplearning.ai/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 6,
-          "img": "images/pictures/CSWA.jpg",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>Dassault Systemes</div><div style='font-size:1.6rem;'>CSWA - <a href='https://solidworks.com/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 7,
-          "img": "images/pictures/mat.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>MathWorks</div><div style='font-size:1.6rem;'>MATLAB Onramp - <a href='https://matlab.com/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 8,
-          "img": "images/pictures/ml.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>MathWorks</div><div style='font-size:1.6rem;'>Machine Learning Onramp - <a href='https://matlab.com/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
-        },
-        {
-          "id": 9,
-          "img": "images/pictures/mlspe.png",
-          "faIcon": "",
-          "faIconColors": { "bg": "", "fill": "" },
-          "locales": {
-            "en": {
-              "text": "<div style='font-size:1.8rem; font-weight:bold;'>DeepLearning.AI</div><div style='font-size:1.6rem;'>Machine Learning Specialization - <a href='https://deeplearning.ai/' style='color:#ff8ed9; font-weight:bold;'>Credential</a></div>"
-            }
-          }
         }
-      ]
-    }
-  ]
+    },
+    "articles": [
+        {
+            "id": 1,
+            "component": "ArticleCredentials",
+            "locales": {
+                "en": {
+                    "title": "{{Certifications}}"
+                }
+            },
+            "settings": {
+                "order_items_by": "id",
+                "order_items_sort": "asc"
+            },
+            "items": [
+                {
+                    "id": 1,
+                    "img": "images/pictures/kg.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "Kaggle",
+                            "title": "Introduction to Machine Learning"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://www.kaggle.com/"
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "img": "images/pictures/pn.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "Kaggle",
+                            "title": "Pandas"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://www.kaggle.com/"
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "img": "images/pictures/advance.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "DeepLearning.AI",
+                            "title": "Advanced Learning Algorithm"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://coursera.org/verify/0BF5ODW4B2CC"
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "img": "images/pictures/sup.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "DeepLearning.AI",
+                            "title": "Supervised Machine Learning: Regression and Classification"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://coursera.org/verify/DP5I14EIT8S7"
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "img": "images/pictures/unsup.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "DeepLearning.AI",
+                            "title": "Unsupervised Learning, Recommenders, Reinforcement Learning"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://coursera.org/verify/6FKQS6EVSPMG"
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "img": "images/pictures/CSWA.jpg",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "Dassault Systemes",
+                            "title": "CSWA"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://solidworks.com/"
+                        }
+                    ]
+                },
+                {
+                    "id": 7,
+                    "img": "images/pictures/mat.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "MathWorks",
+                            "title": "MATLAB Onramp"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://matlab.com/"
+                        }
+                    ]
+                },
+                {
+                    "id": 8,
+                    "img": "images/pictures/ml.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "MathWorks",
+                            "title": "Machine Learning Onramp"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://matlab.com/"
+                        }
+                    ]
+                },
+                {
+                    "id": 9,
+                    "img": "images/pictures/mlspe.png",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "DeepLearning.AI",
+                            "title": "Machine Learning Specialization"
+                        }
+                    },
+                    "links": [
+                        {
+                            "label": "Credential",
+                            "href": "https://coursera.org/verify/specialization/IHMEMAND93JF"
+                        }
+                    ]
+                },
+                {
+                    "id": 10,
+                    "img": "images/pictures/ansys-fluent.jpg",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "Ansys",
+                            "title": "Intro to Ansys Fluent"
+                        }
+                    },
+                    "links": []
+                },
+                {
+                    "id": 11,
+                    "img": "images/pictures/ansys-compressible-flows.jpg",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "kicker": "Ansys",
+                            "title": "Basics of Compressible Flows"
+                        }
+                    },
+                    "links": []
+                }
+            ]
+        }
+    ]
 }
