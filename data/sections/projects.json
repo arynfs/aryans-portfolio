@@ -1,4 +1,4 @@
-{
+﻿{
     "title": {
         "locales": {
             "en": {
@@ -16,21 +16,21 @@
             "fr": {
                 "title_short": "Projets",
                 "title_short_nav": "Projets",
-                "title_long_prefix": "Découvrez",
+                "title_long_prefix": "DÃ©couvrez",
                 "title_long": "Mes {{Projets}}"
             },
             "ko": {
-                "title_short": "프로젝트",
-                "title_short_nav": "프로젝트",
-                "title_long_prefix": "이것은 내",
-                "title_long": "{{프로젝트}}입니다"
+                "title_short": "í”„ë¡œì íŠ¸",
+                "title_short_nav": "í”„ë¡œì íŠ¸",
+                "title_long_prefix": "ì´ê²ƒì€ ë‚´",
+                "title_long": "{{í”„ë¡œì íŠ¸}}ìž…ë‹ˆë‹¤"
             }
         }
     },
     "articles": [
         {
             "id": 1,
-            "component": "ArticlePortfolio",
+            "component": "ArticleProjects",
             "locales": {
                 "en": {},
                 "es": {},
@@ -44,6 +44,40 @@
             "items": [
                 {
                     "id": 1,
+                    "categoryId": "category_projects",
+                    "img": "images/projects/iron-spider-1.jpg",
+                    "faIcon": "",
+                    "faIconColors": {
+                        "bg": "",
+                        "fill": ""
+                    },
+                    "preview": {
+                        "links": [],
+                        "screenshots": [
+                            "images/projects/iron-spider-1.jpg",
+                            "images/projects/iron-spider-2.jpg"
+                        ],
+                        "screenshotsAspectRatio": "16:9"
+                    },
+                    "links": [],
+                    "locales": {
+                        "en": {
+                            "kicker": "ME 366 · Electro-Mechanical System Design",
+                            "title": "Iron Spider: A Radially Expandable Vertical Pipe Crawler",
+                            "text": "A remotely operated robot that climbs pipes and inspects them from the inside. Scissor-jack legs expand the frame to fit pipes from 400 to 500 mm across, and two ultrasonic sensors measure the diameter in real time. A live FPV camera feed runs through a YOLO model that flags cracks, corrosion and deformation during the climb.",
+                            "tags": [
+                                "ESP32",
+                                "SolidWorks",
+                                "YOLO",
+                                "OpenCV",
+                                "Python"
+                            ],
+                            "team": "Aryan Nafis, Afia Mahmuda Momtaz, Ramis Mobasshira Mounata"
+                        }
+                    }
+                },
+                {
+                    "id": 2,
                     "categoryId": "category_projects",
                     "img": "images/pictures/l.jpg",
                     "faIcon": "",

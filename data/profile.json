@@ -1,4 +1,4 @@
-{
+﻿{
     "name": "Aryan Nafis",
 
     "profilePictureUrl": "images/pictures/sqq.png",
@@ -21,6 +21,7 @@
                 "ML Enthusiast",
                 "Video Editor"
             ],
+            "subtitle_lines": ["B.Sc. Mechanical Engineering", "BUET, Dhaka"],
             "name_pronunciation_ipa": "/Aryan Nafis/",
             "name_pronunciation_audio_url": "audio/english-name-pronunciation.mp3"
         },
