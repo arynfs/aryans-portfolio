@@ -46,6 +46,7 @@ export default class ArticleItemDataWrapper {
         this.percentage = this._parseNumber(rawData.percentage, 0, 100)
         this.preview = this._parsePreview(rawData.preview, language)
         this.publication = rawData.publication
+        this.isOngoing = Boolean(rawData.dateEnd?.now)
         this.links = Array.isArray(rawData.links) ?
             rawData.links.filter(l => l?.href).map(l => ({label: l.label || l.href, href: language.parseJsonText(l.href)})) :
             []
