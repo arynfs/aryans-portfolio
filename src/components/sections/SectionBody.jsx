@@ -15,6 +15,7 @@ import ArticleEducation from "/src/components/articles/ArticleEducation.jsx"
 import ArticleCredentials from "/src/components/articles/ArticleCredentials.jsx"
 import ArticleAwards from "/src/components/articles/ArticleAwards.jsx"
 import ArticleRoles from "/src/components/articles/ArticleRoles.jsx"
+import ArticleInterests from "/src/components/articles/ArticleInterests.jsx"
 import ArticleCreative from "/src/components/articles/ArticleCreative.jsx"
 import ArticleBatEmblem from "/src/components/articles/ArticleBatEmblem.jsx"
 import ArticleStack from "/src/components/articles/ArticleStack.jsx"
@@ -55,6 +56,7 @@ SectionBody.ARTICLES = {
     ArticleCredentials,
     ArticleAwards,
     ArticleRoles,
+    ArticleInterests,
     ArticleCreative,
     ArticleBatEmblem,
     ArticleSkills,

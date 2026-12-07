@@ -1,0 +1,50 @@
+@import "/src/styles/extend.scss";
+
+ul.interest-tiles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.interest-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--theme-standard-borders);
+    background: color-mix(in srgb, var(--theme-boards-background) 82%, transparent);
+    transition: border-color 180ms ease;
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: color-mix(in srgb, var(--theme-primary) 60%, var(--theme-standard-borders));
+        }
+    }
+}
+
+.interest-tile-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+    color: var(--theme-primary);
+    font-size: 0.95rem;
+}
+
+.interest-tile-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--theme-texts);
+}

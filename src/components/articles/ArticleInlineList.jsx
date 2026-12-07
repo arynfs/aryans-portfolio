@@ -2,7 +2,6 @@ import "./ArticleInlineList.scss"
 import React, {useEffect, useState} from 'react'
 import Article from "/src/components/articles/base/Article.jsx"
 import Link from "/src/components/generic/Link.jsx"
-import {useViewport} from "/src/providers/ViewportProvider.jsx"
 
 /**
  * @param {ArticleDataWrapper} dataWrapper
@@ -33,30 +32,29 @@ function ArticleInlineList({ dataWrapper, id }) {
  * @constructor
  */
 function ArticleInlineListItems({ dataWrapper, selectedItemCategoryId}) {
-    const viewport = useViewport()
-
-    const maxItems = viewport.getValueFromBreakpointHash({
-        xxl: 5,
-        xl: 4,
-        sm: 2,
-        default: 2
-    })
-
     const filteredItems = dataWrapper.getOrderedItemsFilteredBy(selectedItemCategoryId)
-    const slicedItems = filteredItems.slice(0, maxItems)
 
-    const displayAsList = viewport.innerWidth < dataWrapper.settings.displayAsListIfWidthIsLowerThan
-    const listClass = displayAsList ?
-        `article-inline-list-items-column-mode` :
-        ``
+    // items without a link (like the location) stay as text; links become round icon buttons
+    const textItems = filteredItems.filter(item => !item.link?.href)
+    const linkItems = filteredItems.filter(item => item.link?.href)
 
     return (
-        <ul className={`article-inline-list-items ${listClass}`}>
-            {slicedItems.map((itemWrapper, key) => (
-                <ArticleInlineListItem itemWrapper={itemWrapper}
-                                       key={key}/>
+        <div className={`article-inline-list-items`}>
+            {textItems.map((itemWrapper, key) => (
+                <span className={`article-inline-list-text text-4`} key={key}>
+                    <i className={`${itemWrapper.faIconWithFallback}`} aria-hidden={true}/>
+                    <span dangerouslySetInnerHTML={{__html: labelOf(itemWrapper)}}/>
+                </span>
             ))}
-        </ul>
+
+            {linkItems.length > 0 && (
+                <ul className={`article-inline-list-icons`}>
+                    {linkItems.map((itemWrapper, key) => (
+                        <ArticleInlineListIcon itemWrapper={itemWrapper} key={key}/>
+                    ))}
+                </ul>
+            )}
+        </div>
     )
 }
 
@@ -65,20 +63,30 @@ function ArticleInlineListItems({ dataWrapper, selectedItemCategoryId}) {
  * @return {JSX.Element}
  * @constructor
  */
-function ArticleInlineListItem({ itemWrapper }) {
+function ArticleInlineListIcon({ itemWrapper }) {
+    const label = stripHtml(labelOf(itemWrapper))
     return (
-        <li className={`article-inline-list-item text-4`}>
-            <Link href={itemWrapper.link?.href || null}
-                  tooltip={itemWrapper.link?.tooltip}
+        <li>
+            <Link href={itemWrapper.link.href}
+                  className={`article-inline-list-icon`}
+                  tooltip={itemWrapper.link?.tooltip || label}
                   metadata={itemWrapper.link?.metadata}>
-                <i className={`article-inline-list-item-icon ${itemWrapper.faIconWithFallback}`}
-                   style={itemWrapper.faIconStyle}/>
-
-                <span className={`article-inline-list-item-label`}
-                      dangerouslySetInnerHTML={{__html: itemWrapper.locales.label || itemWrapper.label || itemWrapper.placeholder}}/>
+                {/* Font Awesome's ResearchGate icon is a filled square; the R^G lettermark reads better at this size */}
+                {String(itemWrapper.faIcon).includes("researchgate") ?
+                    <span className={`article-inline-list-rg`} aria-hidden={true}>R<sup>G</sup></span> :
+                    <i className={`${itemWrapper.faIconWithFallback}`} aria-hidden={true}/>}
+                <span className={`visually-hidden`}>{label}</span>
             </Link>
         </li>
     )
+}
+
+function labelOf(itemWrapper) {
+    return itemWrapper.locales.label || itemWrapper.label || itemWrapper.placeholder || ""
+}
+
+function stripHtml(html) {
+    return String(html).replace(/<[^>]*>/g, "")
 }
 
 export default ArticleInlineList
